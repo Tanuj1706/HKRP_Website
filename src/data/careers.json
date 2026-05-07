@@ -1,0 +1,60 @@
+[
+  {
+    "title": "IoT Software Engineer",
+    "department": "Engineering",
+    "location": "Ahmedabad, Gujarat",
+    "type": "Full-time",
+    "experience": "2-4 Years",
+"description": [
+  "Design and develop scalable IoT applications.",
+  "",
+  "Work with MQTT, Modbus, and cloud platforms.",
+  "",
+  "Collaborate with cross-functional teams. and work withHKRP",
+  "",
+  "Hello"
+],
+    "skills": ["Python / C++", "MQTT / Modbus", "AWS / Azure IoT", "Linux", "Docker"],
+    "expanded": false
+  },
+  {
+    "title": "Cloud SCADA Engineer",
+    "department": "Engineering",
+    "location": "Ahmedabad, Gujarat",
+    "type": "Full-time",
+    "experience": "3-5 Years",
+    "description": "Develop and maintain our cloud-based SCADA platform. Integrate real-time data from industrial sensors and build dashboards for energy monitoring.",
+    "skills": ["SCADA Systems", "SQL / NoSQL", "React / Angular", "Node.js", "Industrial Protocols"],
+    "expanded": false
+  },
+  {
+    "title": "Business Executive",
+    "department": "Sales",
+    "location": "Ahmedabad / Mumbai",
+    "type": "Full-time",
+    "experience": "2-5 Years",
+    "description": "Drive sales of HKRP's Smart Energy Management solutions across renewable energy, utilities, and industrial sectors.",
+    "skills": ["B2B Sales", "Energy Sector Knowledge", "CRM Tools", "Proposal Writing", "Negotiation"],
+    "expanded": false
+  },
+  {
+    "title": "Embedded Systems Engineer",
+    "department": "Hardware",
+    "location": "Ahmedabad, Gujarat",
+    "type": "Full-time",
+    "experience": "1-3 Years",
+    "description": "Design firmware for IoT edge devices, dataloggers, and gateways. Work on hardware-software integration for industrial automation systems.",
+    "skills": ["C / C++", "ARM Cortex", "FreeRTOS", "Serial Protocols", "PCB Debugging"],
+    "expanded": false
+  },
+  {
+    "title": "Data Analyst - Energy",
+    "department": "Analytics",
+    "location": "Ahmedabad, Gujarat",
+    "type": "Full-time",
+    "experience": "1-3 Years",
+    "description": "Analyze large volumes of energy and operational data from our IoT platform. Build reports, dashboards, and predictive models.",
+    "skills": ["Python / R", "Power BI / Tableau", "SQL", "Machine Learning", "Excel"],
+    "expanded": false
+  }
+]

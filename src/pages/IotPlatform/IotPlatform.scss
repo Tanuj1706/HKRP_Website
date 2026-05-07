@@ -1,0 +1,196 @@
+.page-wrapper {
+  padding-top: 65px;
+}
+
+// HERO
+.page-hero {
+  padding: 60px 0 40px;
+  position: relative;
+
+  .watermark-title {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 90px;
+    font-weight: 900;
+    color: rgba(0,0,0,0.04);
+  }
+
+  h1 {
+    font-size: 34px;
+    font-weight: 700;
+  }
+}
+
+// GRID
+.platform-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.platform-card {
+
+  &.full-width {
+    grid-column: 1;
+  }
+
+   .card-image {
+    height: 220px;
+    width: 100%;
+    max-width: 580px;
+    border-radius: 8px;
+    border: 1px solid rgba(233, 30, 140, 0.2);
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: #f8f9fa; /* Lighter background for contain */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+
+    img {
+      width: 100%;      
+      height: 100%;    
+      object-fit: contain; 
+      display: block;  
+    }
+  }
+
+  h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+}
+
+// HELP
+.help-banner {
+  background: linear-gradient(135deg, #e91e8c, #1a3a6b);
+  padding: 50px;
+  color: white;
+  border-radius: 12px;
+  margin-bottom: 40px;
+}
+
+.help-contacts {
+  display: flex;
+  gap: 40px;
+  margin-top: 20px;
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      color: #9c27b0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .contact-info {
+      p { font-size: 13px; opacity: 0.85; margin-bottom: 2px; }
+      strong { font-size: 14px; font-weight: 600; }
+    }
+  }
+}
+
+// ---- RESPONSIVE ----
+@media (max-width: 768px) {
+  .page-hero h1 { font-size: 28px; }
+
+  .platform-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .platform-card {
+    .card-image {
+      height: 180px;
+      max-width: 100%;
+    }
+
+    &.full-width {
+      grid-column: 1;
+    }
+
+    h3 { font-size: 18px; }
+    p { font-size: 13px; }
+  }
+
+  .help-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 30px;
+
+    h3 { font-size: 24px; }
+  }
+
+  .help-contacts {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .help-banner .help-image {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 150px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-wrapper { padding-top: 55px; }
+
+  .page-hero {
+    padding: 40px 0 24px;
+    h1 { font-size: 24px; }
+  }
+
+  .platform-grid { gap: 24px; }
+
+  .platform-card {
+    .card-image {
+      height: 150px;
+      padding: 8px;
+    }
+
+    h3 { font-size: 16px; margin-bottom: 8px; }
+    p { font-size: 12px; line-height: 1.7; margin-bottom: 16px; }
+  }
+
+  .help-banner {
+    padding: 30px 20px;
+    margin-bottom: 24px;
+
+    h3 { font-size: 20px; }
+  }
+
+  .help-contacts {
+    gap: 16px;
+    .contact-item {
+      gap: 10px;
+      .icon-circle { width: 36px; height: 36px; font-size: 14px; }
+      .contact-info {
+        p { font-size: 11px; }
+        strong { font-size: 12px; }
+      }
+    }
+  }
+}

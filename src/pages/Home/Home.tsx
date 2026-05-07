@@ -12,6 +12,12 @@ import Performance from '../../assets/performance.png';
 import Downtime from '../../assets/downtime.png';
 import Energybill from '../../assets/energybill.png';
 import OperatingCost from '../../assets/operatingcost.png';
+import UGVCLPng from '../../assets/UGVCL.png';
+import KPMGPng from '../../assets/kpmg.png';
+import TataroofPng from '../../assets/tataroof.png';
+import ONGPng from '../../assets/ongc.png';
+import GUVNLPng from '../../assets/guvnl.png';
+import UjaasGif from '../../assets/ujaass.gif';
 
 const solutionArenas = [
   { icon: Substation, label: 'Substation' },
@@ -32,12 +38,12 @@ const stats = [
 ];
 
 const clients = [
-  { name: 'UGVCL', logo: '/src/assets/UGVCL.png' },
-  { name: 'KPMG', logo: '/src/assets/KPMG.png' },
-  { name: 'Tata Power', logo: '/src/assets/tataroof.png' },
-  { name: 'ONGC', logo: '/src/assets/ONGC.png' },
-  { name: 'GUVNL', logo: '/src/assets/GUVNL.png' },
-  { name: 'Ujaas', logo: '/src/assets/ujaass.gif' },
+  { name: 'UGVCL', logo: UGVCLPng },
+  { name: 'KPMG', logo: KPMGPng },
+  { name: 'Tata Power', logo: TataroofPng },
+  { name: 'ONGC', logo: ONGPng },
+  { name: 'GUVNL', logo: GUVNLPng },
+  { name: 'Ujaas', logo: UjaasGif },
 ];
 
 const Home: React.FC = () => {

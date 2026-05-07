@@ -8,7 +8,7 @@ import Substation from '../../assets/substationF.jpg';
 import SolarMW from '../../assets/solarF.jpeg';
 import Oil from '../../assets/oilF.jpg';
 import MakeinIndia from '../../assets/makeinindia.png';
-import Performance from '../../assets/Performance.png';
+import Performance from '../../assets/performance.png';
 import Downtime from '../../assets/downtime.png';
 import Energybill from '../../assets/energybill.png';
 import OperatingCost from '../../assets/operatingcost.png';

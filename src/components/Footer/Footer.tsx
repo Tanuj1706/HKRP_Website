@@ -89,7 +89,7 @@ const Footer: React.FC = () => {
       </div>
 
       <div className="footer-bottom">
-        <p>HKRP Innovating IoT Solutions &copy; 2024. All rights reserved</p>
+        <p>HKRP Innovations Limited &copy; 2026. All rights reserved</p>
       </div>
     </footer>
   );

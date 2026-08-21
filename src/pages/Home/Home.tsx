@@ -1,5 +1,6 @@
 // import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CountUpNumber } from '../../components/CountUpNumber/CountUpNumber';
 import './Home.scss';
 import panelImg from '../../assets/panel.png';
 import LogoPNG from '../../assets/logo.png';
@@ -33,8 +34,8 @@ const stats = [
   { value: '25000+', label: 'Smart Grid Nodes', icon: '🔌' },
   { value: '5000+', label: 'Smart Lighting Nodes', icon: '💡' },
   { value: '1200+', label: 'SmartOil Wells', icon: '🛢️' },
-  { value: '25000+', label: 'IoT Node', icon: '📡' },
-  { value: '5+', label: 'Million Parameters on Cloud SCADA', icon: '☁️' },
+  { value: '25000+', label: 'IIoT Node', icon: '📡' },
+  { value: '5 Million+', label: 'Parameters on Cloud SCADA', icon: '☁️' },
 ];
 
 const clients = [
@@ -79,20 +80,20 @@ const Home: React.FC = () => {
           <div className="section-heading">
             <h2>Our Solution Arenas</h2>
           </div>
-         <div className="arenas-grid">
-  {solutionArenas.map((arena, index) => (
-    <div key={index} className="arena-card">
-      <div className="arena-icon-wrapper">
-        <img
-          src={arena.icon}
-          className="arena-icon"
-          alt={arena.label}
-        />
-      </div>
-<p className="arena-title">{arena.label}</p>
-    </div>
-  ))}
-</div>
+          <div className="arenas-grid">
+            {solutionArenas.map((arena, index) => (
+              <div key={index} className="arena-card">
+                <div className="arena-icon-wrapper">
+                  <img
+                    src={arena.icon}
+                    className="arena-icon"
+                    alt={arena.label}
+                  />
+                </div>
+                <p className="arena-title">{arena.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -250,7 +251,9 @@ const Home: React.FC = () => {
             {stats.map((stat, index) => (
               <div key={index} className="stat-item">
                 <div className="stat-icon">{stat.icon}</div>
-                <div className="stat-value">{stat.value}</div>
+                <div className="stat-value">
+                  <CountUpNumber value={stat.value} />
+                </div>
                 <div className="stat-label">{stat.label}</div>
               </div>
             ))}

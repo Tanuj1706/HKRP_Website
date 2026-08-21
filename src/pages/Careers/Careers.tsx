@@ -23,17 +23,37 @@ const Careers: React.FC = () => {
     const fetchJobs = async () => {
       try {
         setLoading(true);
-        // Fetch from our local Python proxy, which hides the Google Sheets URL
+        // Fetch from backend API proxy to keep Google Sheet URL hidden
         const res = await fetch("/api/jobs");
-        if (!res.ok) throw new Error("API error");
-
-        const data = await res.json();
-        if (!Array.isArray(data)) {
-          setJobs([]);
-          return;
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            const formatted = data.map((job: any) => ({
+              title: job.title || "",
+              department: job.department || "",
+              location: job.location || "",
+              type: job.type || "",
+              experience: job.experience || "",
+              description: job.description
+                ? (Array.isArray(job.description) ? job.description : job.description.split("|").map((d: string) => d.trim()))
+                : [],
+              skills: job.skills
+                ? (Array.isArray(job.skills) ? job.skills : job.skills.split(",").map((s: string) => s.trim()))
+                : [],
+              expanded: false
+            }));
+            setJobs(formatted);
+            setLoading(false);
+            return;
+          }
         }
+      } catch (err) {
+        // Backend API offline / not reachable - fall through to static JSON
+      }
 
-        const formatted = data.map((job: any) => ({
+      // Fallback to static JSON
+      try {
+        const formatted = initialJobsData.map((job: any) => ({
           title: job.title || "",
           department: job.department || "",
           location: job.location || "",
@@ -48,28 +68,8 @@ const Careers: React.FC = () => {
           expanded: false
         }));
         setJobs(formatted);
-      } catch (err) {
-        console.error("Fetch error:", err);
-        // Fallback to static JSON if proxy is not running
-        try {
-          const formatted = initialJobsData.map((job: any) => ({
-            title: job.title || "",
-            department: job.department || "",
-            location: job.location || "",
-            type: job.type || "",
-            experience: job.experience || "",
-            description: job.description
-              ? (Array.isArray(job.description) ? job.description : job.description.split("|").map((d: string) => d.trim()))
-              : [],
-            skills: job.skills
-              ? (Array.isArray(job.skills) ? job.skills : job.skills.split(",").map((s: string) => s.trim()))
-              : [],
-            expanded: false
-          }));
-          setJobs(formatted);
-        } catch (staticErr) {
-          setJobs([]);
-        }
+      } catch (staticErr) {
+        setJobs([]);
       } finally {
         setLoading(false);
       }

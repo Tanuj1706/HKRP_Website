@@ -3,6 +3,11 @@ import './About.scss';
 import panelImg from '../../assets/panel.png';
 import humanImg from '../../assets/human.png';
 import pallavImg from '../../assets/Pallav.png';
+import kunrangImg from '../../assets/KunrangP.jpg';
+import jayeshImg from '../../assets/Jayesh Gandhi.jpg';
+import kaxilImg from '../../assets/Kaxil PAtel.jpg';
+import utsavImg from '../../assets/Utsav-Panchal.webp';
+import sachinImg from '../../assets/Sachin Munot.jpg';
 // import rbPatelImg from '../../assets/RBPatel.png';
 import LogoPNG from '../../assets/logo.png';
 
@@ -34,40 +39,40 @@ const teamFacilities = [
 
 const leaders = [
   {
-    name: 'Kunrang Panchal',
-    title: 'Founder & CEO',
-    image: humanImg,
-    bio: 'With over 15 years of experience in the energy sector, Kunrang Panchal leads HKRP with a vision to transform India\'s energy landscape.'
+    name: 'Kurang Panchal',
+    title: 'Managing Director & Founder',
+    image: kunrangImg,
+    bio: 'With over 40 years of experience in power transmission, distribution, and smart grid innovation, Kurang Panchal leads HKRP with a strategic vision to transform India\'s energy sector.'
   },
   {
     name: 'Jayesh Gandhi',
-    title: 'Chief Technology Officer',
-    image: humanImg,
-    bio: 'A technocrat with deep expertise in IoT and cloud computing, Jayesh drives the product innovation and technical strategy.'
-  },
-  {
-    name: 'Vinesh Soni',
-    title: 'Director - Business',
-    image: humanImg,
-    bio: 'Vinesh brings a wealth of experience in business development and strategic partnerships across renewable energy sectors.'
+    title: 'Managing Director & Co-Founder',
+    image: jayeshImg,
+    bio: 'A technocrat and visionary leader with extensive expertise in Industrial IoT, cloud SCADA architecture, and smart grid energy management platforms.'
   },
   {
     name: 'Pallav Gandhi',
-    title: 'VP Engineering',
+    title: 'Co-Founder & VP Engineering / Head of R&D',
     image: pallavImg,
-    bio: 'Pallav oversees the hardware and software integration, ensuring our solutions meet the highest industrial standards.'
+    bio: 'Holds B.E. (E&TC) from MIT Pune & M.Tech from Nirma University. Specializes in Industrial IoT, smart distribution transformers, and virtual feeder segregation for power utilities.'
   },
   {
     name: 'Kaxil Patel',
-    title: 'Head of Operations',
-    image: humanImg,
-    bio: 'Kaxil manages the supply chain and production, focusing on delivery excellence and operational efficiency.'
+    title: 'Director & Chief Financial Officer (CFO)',
+    image: kaxilImg,
+    bio: 'Oversees financial strategy, operations, corporate governance, and project delivery execution, ensuring operational excellence across large-scale smart energy deployments.'
   },
   {
     name: 'Utsav Panchal',
-    title: 'Head of Sales',
+    title: 'Director & Chief Executive Officer (CEO)',
+    image: utsavImg,
+    bio: 'Drives strategic market expansion, utility partnerships, and enterprise growth initiatives across smart grid, solar, and renewable energy sectors.'
+  },
+  {
+    name: 'Vinesh Soni',
+    title: 'Director - Business Development',
     image: humanImg,
-    bio: 'Utsav leads the market expansion efforts, building strong relationships with government and private sector clients.'
+    bio: 'Brings over 15 years of rich experience in business development, strategic utility partnerships, and client growth across renewable energy sectors.'
   }
 ];
 
@@ -89,7 +94,7 @@ const leaders = [
 const technicalTeam = [
   { name: 'Hardik Shah', title: 'Sr. IoT Engineer' },
   { name: 'Suchit Patel', title: 'Cloud Architect' },
-  { name: 'Sachin Munot', title: 'Embedded Dev' },
+  { name: 'Sachin Munot', title: 'Embedded Dev & IoT Specialist', image: sachinImg },
   { name: 'Shrenik Wakdekar', title: 'QA Lead' }
 ];
 
@@ -162,8 +167,8 @@ const About: React.FC = () => {
                   <img src={person.image} alt={person.name} onError={(e) => (e.currentTarget.src = panelImg)} />
                 </div>
                 <div className="person-info">
-                  <h3>{person.name}</h3>
                   <p className="designation">{person.title}</p>
+                  <h3>{person.name}</h3>
                   <p className="bio">{person.bio}</p>
                 </div>
               </div>
@@ -172,8 +177,8 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Advisory Team */}
-      {/* <section className="advisory-section">
+      {/* Technical Advisory Team Section (Commented Out)
+      <section className="advisory-section">
         <div className="container">
           <div className="section-heading">
             <h2>Technical Advisory Team</h2>
@@ -185,15 +190,16 @@ const About: React.FC = () => {
                   <img src={person.image} alt={person.name} onError={(e) => (e.currentTarget.src = panelImg)} />
                 </div>
                 <div className="person-info">
-                  <h3>{person.name}</h3>
                   <p className="designation">{person.title}</p>
+                  <h3>{person.name}</h3>
                   <p className="bio">{person.bio}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
-      </section> */}
+      </section>
+      */}
 
       {/* Core Technical Team */}
       <section className="core-tech-section">
@@ -204,9 +210,15 @@ const About: React.FC = () => {
           <div className="core-grid">
             {technicalTeam.map((member, index) => (
               <div key={index} className="core-member">
-                <div className="core-avatar">👤</div>
+                <div className="core-avatar">
+                  {member.image ? (
+                    <img src={member.image} alt={member.name} onError={(e) => (e.currentTarget.src = panelImg)} />
+                  ) : (
+                    '👤'
+                  )}
+                </div>
+                <p className="designation">{member.title}</p>
                 <h4>{member.name}</h4>
-                <p>{member.title}</p>
               </div>
             ))}
           </div>

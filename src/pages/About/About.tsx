@@ -1,13 +1,14 @@
 import React from 'react';
 import './About.scss';
 import panelImg from '../../assets/panel.png';
-import humanImg from '../../assets/human.png';
+// import humanImg from '../../assets/human.png';
 import pallavImg from '../../assets/Pallav.png';
 import kunrangImg from '../../assets/KunrangP.jpg';
 import jayeshImg from '../../assets/Jayesh Gandhi.jpg';
 import kaxilImg from '../../assets/Kaxil PAtel.jpg';
 import utsavImg from '../../assets/Utsav-Panchal.webp';
 import sachinImg from '../../assets/Sachin Munot.jpg';
+import vineshImg from '../../assets/Vinesh Soni.png';
 // import rbPatelImg from '../../assets/RBPatel.png';
 import LogoPNG from '../../assets/logo.png';
 
@@ -71,7 +72,7 @@ const leaders = [
   {
     name: 'Vinesh Soni',
     title: 'Director - Business Development',
-    image: humanImg,
+    image: vineshImg,
     bio: 'Brings over 15 years of rich experience in business development, strategic utility partnerships, and client growth across renewable energy sectors.'
   }
 ];

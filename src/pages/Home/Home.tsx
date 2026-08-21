@@ -30,7 +30,7 @@ const solutionArenas = [
 const stats = [
   { value: '500+', label: 'SolarRoof Top Plants', icon: '☀️' },
   { value: '100000+', label: 'Solar Pumps', icon: '🔆' },
-  { value: '10000+MW', label: 'SolarMW Plants', icon: '⚡' },
+  { value: '10000+', label: 'SolarMW Plants', icon: '⚡' },
   { value: '25000+', label: 'Smart Grid Nodes', icon: '🔌' },
   { value: '5000+', label: 'Smart Lighting Nodes', icon: '💡' },
   { value: '1200+', label: 'SmartOil Wells', icon: '🛢️' },

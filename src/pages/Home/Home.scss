@@ -6,16 +6,28 @@
   align-items: center;
   overflow: hidden;
 
-  .hero-bg {
+  .hero-bg-slide {
     position: absolute;
     inset: 0;
-    background: url('../../assets/new-york.png') center/cover no-repeat; 
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 1.2s ease-in-out, transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 0;
+
+    &.active {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(26,58,107,0.85), rgba(233,30,140,0.4));
+    background: linear-gradient(135deg, rgba(15, 32, 67, 0.82), rgba(26, 58, 107, 0.65), rgba(233, 30, 140, 0.35));
+    z-index: 1;
   }
 
   .hero-content {
@@ -28,21 +40,39 @@
     color: #fff;
     width: 100%;
 
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: #79c0ff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
     h1 {
       font-size: 54px;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.15;
       margin-bottom: 24px;
       font-family: 'Raleway', sans-serif;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+      animation: heroTextFade 0.6s ease-out forwards;
     }
 
     p {
-      font-size: 16px;
+      font-size: 17px;
       line-height: 1.7;
-      max-width: 550px;
+      max-width: 580px;
       margin-bottom: 36px;
-      opacity: 0.9;
+      opacity: 0.95;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
     }
   }
 
@@ -54,22 +84,39 @@
     z-index: 3;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 
     button {
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.7);
+      border: 2px solid rgba(255, 255, 255, 0.8);
       background: transparent;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
 
       &.active {
-        background: #fff;
-        transform: scale(1.3);
+        background: #e91e8c;
+        border-color: #e91e8c;
+        transform: scale(1.35);
+        box-shadow: 0 0 12px rgba(233, 30, 140, 0.8);
       }
     }
+  }
+}
+
+@keyframes heroTextFade {
+  from {
+    opacity: 0.4;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -79,75 +126,122 @@
   position: relative;
   overflow: hidden;
 
+  .section-subheading {
+    text-align: center;
+    font-size: 15px;
+    color: #64748b;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
   .arenas-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 30px;
-    margin-top: 60px;
+    margin-top: 40px;
+
+    @media (max-width: 992px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
   }
 
   .arena-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 20px;
-  text-align: center;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-  transition: all 0.35s ease;
-  cursor: pointer;
-  overflow: hidden;
-}
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.03);
 
-.arena-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(233, 30, 140, 0.15);
-}
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(233, 30, 140, 0.15);
+      border-color: rgba(233, 30, 140, 0.2);
 
-.arena-card .arena-icon-wrapper {
-  width: 100%;
-  height: 180px;
-  border-radius: 12px;
-  overflow: hidden;
-}
+      .arena-icon {
+        transform: scale(1.08);
+      }
 
-.arena-card .arena-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
+      .arena-hover-overlay {
+        opacity: 1;
+      }
 
-.arena-card:hover .arena-icon {
-  transform: scale(1.08);
-}
+      .arena-title {
+        color: #e91e8c;
+      }
 
-.arena-card .arena-title {
-  margin-top: 18px;
-  font-size: 17px;
-  font-weight: 700;
-  color: #1a1a2e;
-  letter-spacing: 0.4px;
-  position: relative;
-  display: inline-block;
-  transition: all 0.3s ease;
-}
+      .arena-title::after {
+        width: 60px;
+      }
+    }
 
-.arena-card .arena-title::after {
-  content: '';
-  display: block;
-  width: 30px;
-  height: 2px;
-  background: linear-gradient(90deg, #e91e8c, #9c27b0);
-  margin: 6px auto 0;
-  transition: width 0.3s ease;
-}
+    .arena-icon-wrapper {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      overflow: hidden;
 
-.arena-card:hover .arena-title {
-  color: #e91e8c;
-}
+      .arena-icon {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
 
-.arena-card:hover .arena-title::after {
-  width: 60px;
-}
+      .arena-hover-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(26, 58, 107, 0.65);
+        backdrop-filter: blur(2px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+
+        span {
+          background: #ffffff;
+          color: #1a3a6b;
+          font-weight: 700;
+          font-size: 13px;
+          padding: 8px 16px;
+          border-radius: 20px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          letter-spacing: 0.3px;
+        }
+      }
+    }
+
+    .arena-title {
+      margin-top: 16px;
+      margin-bottom: 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: 0.4px;
+      position: relative;
+      display: inline-block;
+      transition: all 0.3s ease;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 30px;
+        height: 2px;
+        background: linear-gradient(90deg, #e91e8c, #9c27b0);
+        margin: 6px auto 0;
+        transition: width 0.3s ease;
+      }
+    }
+  }
 
   .bg-bubbles {
     position: absolute;

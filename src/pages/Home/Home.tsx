@@ -13,12 +13,33 @@ import Performance from '../../assets/performance.png';
 import Downtime from '../../assets/downtime.png';
 import Energybill from '../../assets/energybill.png';
 import OperatingCost from '../../assets/operatingcost.png';
-import UGVCLPng from '../../assets/UGVCL.png';
-import KPMGPng from '../../assets/kpmg.png';
-import TataroofPng from '../../assets/tataroof.png';
-import ONGPng from '../../assets/ongc.png';
-import GUVNLPng from '../../assets/guvnl.png';
+import gardnerDenverGif from '../../assets/gardner-denver.gif';
+import ArvindGif from '../../assets/arvind.gif';
 import UjaasGif from '../../assets/ujaass.gif';
+import ILFSGif from '../../assets/IL&FS.gif';
+import TCSGif from '../../assets/TCS.gif';
+import HPGif from '../../assets/HP.gif';
+import InSolareGif from '../../assets/Insolare.gif';
+import LJPng from '../../assets/LJ.png';
+import ReilGif from '../../assets/ReilGif.gif';
+import AMCGif from '../../assets/AMC.gif';
+import IIMGif from '../../assets/IIM.gif';
+import UGVCLPng from '../../assets/UGVCL.png';
+import PGVCLPng from '../../assets/PGVCL.png';
+import TataroofPng from '../../assets/tataroof.png';
+import YahooPNG from '../../assets/yahoo.png';
+import JvvnlPng from '../../assets/jvvnl.png';
+import PedaPNG from '../../assets/peda.png';
+import ONGCpng from '../../assets/ongc.png';
+import GUVNLpng from '../../assets/guvnl.png';
+import HaredaGif from '../../assets/hareda.png';
+import AIERTPNG from '../../assets/aiert.png';
+import KPMG from '../../assets/kpmg.png';
+import GetcoPNG from '../../assets/getco.png';
+import MGVCLPNG from '../../assets/mgcl.png';
+import JREDAPNG from '../../assets/jreda.png';
+import JodhpurVidyutPNG from '../../assets/JVidyut.png';
+import MahaVitranPNG from '../../assets/MahaVitran.png';
 
 const solutionArenas = [
   { icon: Substation, label: 'Substation' },
@@ -39,12 +60,33 @@ const stats = [
 ];
 
 const clients = [
+  { name: 'KPMG', logo: KPMG },
   { name: 'UGVCL', logo: UGVCLPng },
-  { name: 'KPMG', logo: KPMGPng },
+  { name: 'ONGC', logo: ONGCpng },
   { name: 'Tata Power', logo: TataroofPng },
-  { name: 'ONGC', logo: ONGPng },
-  { name: 'GUVNL', logo: GUVNLPng },
+  { name: 'GUVNL', logo: GUVNLpng },
   { name: 'Ujaas', logo: UjaasGif },
+  { name: 'REIL', logo: ReilGif },
+  { name: 'PGVCL', logo: PGVCLPng },
+  { name: 'AMC', logo: AMCGif },
+  { name: 'IIM Ahmedabad', logo: IIMGif },
+  { name: 'IL&FS', logo: ILFSGif },
+  { name: 'InSolare', logo: InSolareGif },
+  { name: 'Gardner Denver', logo: gardnerDenverGif },
+  { name: 'Arvind', logo: ArvindGif },
+  { name: 'LG Varona', logo: LJPng },
+  { name: 'HP', logo: HPGif },
+  { name: 'TCS', logo: TCSGif },
+  { name: 'Yahoo', logo: YahooPNG },
+  { name: 'AIERT', logo: AIERTPNG },
+  { name: 'JVVNL', logo: JvvnlPng },
+  { name: 'PEDA', logo: PedaPNG },
+  { name: 'Hareda', logo: HaredaGif },
+  { name: 'GETCO', logo: GetcoPNG },
+  { name: 'MGVCL', logo: MGVCLPNG },
+  { name: 'JREDA', logo: JREDAPNG },
+  { name: 'Jodhpur Vidyut', logo: JodhpurVidyutPNG },
+  { name: 'MahaVitran', logo: MahaVitranPNG },
 ];
 
 const Home: React.FC = () => {
@@ -267,15 +309,28 @@ const Home: React.FC = () => {
           <div className="section-heading">
             <h2>Our Happy Clients</h2>
           </div>
-          <div className="clients-logos">
-            {clients.map((client, index) => (
-              <div key={index} className="client-logo">
-                <img src={client.logo} alt={client.name} onError={(e) => (e.currentTarget.src = panelImg)} />
+        </div>
+
+        <div className="marquee-container">
+          <div className="marquee-track">
+            {[...clients, ...clients].map((client, index) => (
+              <div key={index} className="client-logo-card">
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                  }}
+                />
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="container">
           <div className="view-all-wrapper">
-            <Link to="/clients" className="btn-primary blue">View All</Link>
+            <Link to="/clients" className="btn-primary blue">View All Clients</Link>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import { CountUpNumber } from '../../components/CountUpNumber/CountUpNumber';
 import './Home.scss';
-import panelImg from '../../assets/panel.png';
+// import panelImg from '../../assets/panel.png';
 import LogoPNG from '../../assets/logo.png';
 import SmartBuilding from '../../assets/smart-buildingF.jpg';
 import Substation from '../../assets/substationF.jpg';
